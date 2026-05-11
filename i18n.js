@@ -1,0 +1,92 @@
+const translations = {
+  ar: {
+    title: 'مساعد الصور',
+    subtitle: 'أداة ذكية لتوفير المساحة والتعامل مع صورك بسهولة',
+    'tool-compressor': 'ضغط الصور',
+    'tool-compressor-desc': 'قلل حجم صورك بدون فقدان الجودة',
+    'tool-converter': 'تحويل الصيغ',
+    'tool-converter-desc': 'حوّل بين صيغ الصور المختلفة',
+    'tool-resizer': 'تغيير الأبعاد',
+    'tool-resizer-desc': 'عدّل أبعاد صورك بالضبط',
+    'upload-title': 'اسحب الصور هنا',
+    'upload-subtitle': 'أو انقر للاختيار',
+    'quality-label': 'جودة الضغط',
+    'format-label': 'صيغة الإخراج',
+    'compress-btn': 'ضغط الصور',
+    'preview-title': 'معاينة النتائج',
+    'download-all': 'تحميل الكل',
+    loading: 'جارٍ الضغط...',
+    footer: 'صُنع بـ ❤️ لمساعدتك',
+    file: 'ملف',
+    original: 'الأصلي',
+    compressed: 'المضغوط',
+    saved: 'تم التوفير',
+    download: 'تحميل',
+    'no-images': 'لم يتم اختيار أي صور',
+    'compression-complete': 'اكتمل الضغط بنجاح!',
+    'error-processing': 'حدث خطأ أثناء المعالجة',
+    'supported-formats': 'الصيغ المدعومة: JPG، PNG، WebP، GIF'
+  },
+  en: {
+    title: 'Image Assistant',
+    subtitle: 'Smart tool to save space and handle your images easily',
+    'tool-compressor': 'Compress Images',
+    'tool-compressor-desc': 'Reduce your image sizes without losing quality',
+    'tool-converter': 'Convert Format',
+    'tool-converter-desc': 'Convert between different image formats',
+    'tool-resizer': 'Resize Dimensions',
+    'tool-resizer-desc': 'Adjust your image dimensions precisely',
+    'upload-title': 'Drop images here',
+    'upload-subtitle': 'Or click to select',
+    'quality-label': 'Compression Quality',
+    'format-label': 'Output Format',
+    'compress-btn': 'Compress Images',
+    'preview-title': 'Preview Results',
+    'download-all': 'Download All',
+    loading: 'Compressing...',
+    footer: 'Made with ❤️ to help you',
+    file: 'File',
+    original: 'Original',
+    compressed: 'Compressed',
+    saved: 'Saved',
+    download: 'Download',
+    'no-images': 'No images selected',
+    'compression-complete': 'Compression complete!',
+    'error-processing': 'Error processing',
+    'supported-formats': 'Supported formats: JPG, PNG, WebP, GIF'
+  }
+};
+
+let currentLang = 'ar';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+  
+  document.querySelectorAll('.lang-text').forEach(el => {
+    el.textContent = lang === 'ar' ? 'EN' : 'عربي';
+  });
+  
+  localStorage.setItem('preferred-lang', lang);
+}
+
+function t(key) {
+  return translations[currentLang][key] || key;
+}
+
+function initLanguage() {
+  const savedLang = localStorage.getItem('preferred-lang');
+  const browserLang = navigator.language.startsWith('ar') ? 'ar' : 'en';
+  const initialLang = savedLang || browserLang;
+  setLanguage(initialLang);
+}
+
+document.addEventListener('DOMContentLoaded', initLanguage);
