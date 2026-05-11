@@ -1,13 +1,15 @@
 const translations = {
   ar: {
-    title: 'مساعد الصور',
-    subtitle: 'أداة ذكية لتوفير المساحة والتعامل مع صورك بسهولة',
+    title: 'مساعد خاص',
+    subtitle: 'أدوات ذكية لتسهيل حياتك اليومية',
     'tool-compressor': 'ضغط الصور',
     'tool-compressor-desc': 'قلل حجم صورك بدون فقدان الجودة',
     'tool-converter': 'تحويل الصيغ',
     'tool-converter-desc': 'حوّل بين صيغ الصور المختلفة',
     'tool-resizer': 'تغيير الأبعاد',
     'tool-resizer-desc': 'عدّل أبعاد صورك بالضبط',
+    'tool-json': 'تنسيق JSON',
+    'tool-json-desc': 'نظّم وجمّل بيانات JSON',
     'upload-title': 'اسحب الصور هنا',
     'upload-subtitle': 'أو انقر للاختيار',
     'quality-label': 'جودة الضغط',
@@ -25,17 +27,28 @@ const translations = {
     'no-images': 'لم يتم اختيار أي صور',
     'compression-complete': 'اكتمل الضغط بنجاح!',
     'error-processing': 'حدث خطأ أثناء المعالجة',
-    'supported-formats': 'الصيغ المدعومة: JPG، PNG، WebP، GIF'
+    'supported-formats': 'الصيغ المدعومة: JPG، PNG، WebP، GIF',
+    'json-input-label': 'أدخل JSON',
+    'json-output-label': 'النتيجة',
+    'format-btn': 'تنسيق',
+    'minify-btn': 'ضغط',
+    'validate-btn': 'تحقق',
+    'copy-btn': 'نسخ',
+    'json-valid': 'JSON صالح ✓',
+    'json-invalid': 'JSON غير صالح ✗',
+    'json-copied': 'تم النسخ!'
   },
   en: {
-    title: 'Image Assistant',
-    subtitle: 'Smart tool to save space and handle your images easily',
+    title: 'Personal Assistant',
+    subtitle: 'Smart tools to simplify your daily life',
     'tool-compressor': 'Compress Images',
     'tool-compressor-desc': 'Reduce your image sizes without losing quality',
     'tool-converter': 'Convert Format',
     'tool-converter-desc': 'Convert between different image formats',
     'tool-resizer': 'Resize Dimensions',
     'tool-resizer-desc': 'Adjust your image dimensions precisely',
+    'tool-json': 'JSON Formatter',
+    'tool-json-desc': 'Organize and beautify JSON data',
     'upload-title': 'Drop images here',
     'upload-subtitle': 'Or click to select',
     'quality-label': 'Compression Quality',
@@ -53,7 +66,16 @@ const translations = {
     'no-images': 'No images selected',
     'compression-complete': 'Compression complete!',
     'error-processing': 'Error processing',
-    'supported-formats': 'Supported formats: JPG, PNG, WebP, GIF'
+    'supported-formats': 'Supported formats: JPG, PNG, WebP, GIF',
+    'json-input-label': 'Enter JSON',
+    'json-output-label': 'Result',
+    'format-btn': 'Format',
+    'minify-btn': 'Minify',
+    'validate-btn': 'Validate',
+    'copy-btn': 'Copy',
+    'json-valid': 'Valid JSON ✓',
+    'json-invalid': 'Invalid JSON ✗',
+    'json-copied': 'Copied!'
   }
 };
 
