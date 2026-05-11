@@ -36,7 +36,8 @@ const translations = {
     'copy-btn': 'نسخ',
     'json-valid': 'JSON صالح ✓',
     'json-invalid': 'JSON غير صالح ✗',
-    'json-copied': 'تم النسخ!'
+    'json-copied': 'تم النسخ!',
+    'fix-btn': 'إصلاح'
   },
   en: {
     title: 'Personal Assistant',
@@ -75,7 +76,8 @@ const translations = {
     'copy-btn': 'Copy',
     'json-valid': 'Valid JSON ✓',
     'json-invalid': 'Invalid JSON ✗',
-    'json-copied': 'Copied!'
+    'json-copied': 'Copied!',
+    'fix-btn': 'Fix'
   }
 };
 

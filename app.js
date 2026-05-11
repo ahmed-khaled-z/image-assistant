@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const minifyJsonBtn = document.getElementById('minifyJsonBtn');
   const validateJsonBtn = document.getElementById('validateJsonBtn');
   const copyJsonBtn = document.getElementById('copyJsonBtn');
+  const fixJsonBtn = document.getElementById('fixJsonBtn');
   
   let currentFiles = [];
   let compressor = new ImageCompressor();
@@ -30,39 +31,34 @@ document.addEventListener('DOMContentLoaded', () => {
   
   function switchTool(toolName) {
     currentTool = toolName;
-    
     toolCards.forEach(card => {
       card.classList.remove('active');
-      if (card.dataset.tool === toolName) {
-        card.classList.add('active');
-      }
+      if (card.dataset.tool === toolName) card.classList.add('active');
     });
-    
-    document.querySelectorAll('.tool-interface').forEach(section => {
-      section.style.display = 'none';
-    });
-    
+    document.querySelectorAll('.tool-interface').forEach(section => section.style.display = 'none');
     document.getElementById(toolName + '-tool').style.display = 'block';
   }
   
   toolCards.forEach(card => {
     if (!card.classList.contains('disabled')) {
-      card.addEventListener('click', () => {
-        switchTool(card.dataset.tool);
-      });
+      card.addEventListener('click', () => switchTool(card.dataset.tool));
     }
   });
   
-  langToggle.addEventListener('click', () => {
-    const newLang = currentLang === 'ar' ? 'en' : 'ar';
-    setLanguage(newLang);
-  });
+  langToggle.addEventListener('click', () => setLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+  
+  // Fix JavaScript Object Notation (unquoted keys) to proper JSON
+  function fixJSON(input) {
+    // Match unquoted keys (letters, numbers, underscores, Arabic chars)
+    return input.replace(/([{,]\s*)([a-zA-Z_\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF][a-zA-Z0-9_\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]*)\s*:/g, '$1"$2":');
+  }
   
   function formatJSON() {
     try {
       const input = jsonInput.value.trim();
       if (!input) { jsonOutput.textContent = ''; jsonStatus.textContent = ''; jsonStatus.className = 'json-status'; return; }
-      const parsed = JSON.parse(input);
+      let fixed = fixJSON(input);
+      const parsed = JSON.parse(fixed);
       jsonOutput.textContent = JSON.stringify(parsed, null, 2);
       jsonStatus.textContent = t('json-valid');
       jsonStatus.className = 'json-status valid';
@@ -73,7 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const input = jsonInput.value.trim();
       if (!input) { jsonOutput.textContent = ''; jsonStatus.textContent = ''; jsonStatus.className = 'json-status'; return; }
-      const parsed = JSON.parse(input);
+      let fixed = fixJSON(input);
+      const parsed = JSON.parse(fixed);
       jsonOutput.textContent = JSON.stringify(parsed);
       jsonStatus.textContent = t('json-valid');
       jsonStatus.className = 'json-status valid';
@@ -84,7 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const input = jsonInput.value.trim();
       if (!input) { jsonStatus.textContent = ''; jsonStatus.className = 'json-status'; return; }
-      JSON.parse(input);
+      let fixed = fixJSON(input);
+      JSON.parse(fixed);
       jsonStatus.textContent = t('json-valid');
       jsonStatus.className = 'json-status valid';
     } catch (e) { jsonStatus.textContent = t('json-invalid'); jsonStatus.className = 'json-status invalid'; }
@@ -148,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
     previewSection.style.display = 'block';
     previewGrid.innerHTML = '';
     compressedImages = [];
-    
     results.forEach((result, index) => {
       if (result.error) {
         const card = document.createElement('div');
@@ -157,22 +154,18 @@ document.addEventListener('DOMContentLoaded', () => {
         previewGrid.appendChild(card);
         return;
       }
-      
       const compressedUrl = URL.createObjectURL(result.blob);
       const savedPercent = Math.round((1 - result.compressedSize / result.originalSize) * 100);
       const originalName = currentFiles[index].name;
       const ext = selectedFormat === 'jpeg' ? 'jpg' : selectedFormat;
       const baseName = originalName.replace(/\.[^/.]+$/, '');
       const newFileName = baseName + '_compressed.' + ext;
-      
       compressedImages.push({ blob: result.blob, filename: newFileName });
-      
       const card = document.createElement('div');
       card.className = 'preview-card';
       card.innerHTML = '<div class="preview-image"><img src="' + compressedUrl + '" alt="' + currentFiles[index].name + '"></div><div class="preview-info"><h4>' + currentFiles[index].name + '</h4><div class="stats"><span class="stat"><span class="stat-icon">📁</span>' + t('original') + ': ' + formatFileSize(result.originalSize) + '</span><span class="stat"><span class="stat-icon">📦</span>' + t('compressed') + ': ' + formatFileSize(result.compressedSize) + '</span><span class="stat saved"><span class="stat-icon">✨</span>' + t('saved') + ': ' + (savedPercent > 0 ? savedPercent + '%' : '-') + '</span></div><button class="download-btn" data-index="' + (compressedImages.length - 1) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' + t('download') + '</button></div>';
       previewGrid.appendChild(card);
     });
-    
     document.querySelectorAll('.download-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const index = parseInt(btn.dataset.index);
@@ -182,8 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   downloadAllBtn.addEventListener('click', () => {
-    compressedImages.forEach((image, index) => {
-      setTimeout(() => { createDownloadLink(image.blob, image.filename); }, index * 200);
-    });
+    compressedImages.forEach((image, index) => setTimeout(() => createDownloadLink(image.blob, image.filename), index * 200));
   });
 });
